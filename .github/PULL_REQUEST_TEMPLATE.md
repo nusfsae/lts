@@ -14,7 +14,7 @@
 ## Checklist
 
 - [ ] `run_audit_tests` passes locally (full suite, or the specific test file for my change)
-- [ ] No generated files committed (`exports/`, `docs/_site/`, `__pycache__/`, `.pytest_cache/`)
+- [ ] No generated files committed (`exports/`, `__pycache__/`, `.pytest_cache/`)
 - [ ] Units are SI and stated where values are non-obvious
 - [ ] Comments explain *why*, not *what*
 - [ ] Any data file over 5 MB was cleared with a maintainer first

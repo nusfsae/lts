@@ -22,7 +22,7 @@ turns every git step into a button).
 | Aero, suspension, powertrain, or chassis model | That department's repository (`lts-aero`, `lts-suspension`, `lts-powertrain`, `lts-chassis`) |
 | Simulation loop, driver, vehicle configs, tracks, exports | This repository |
 | A shared helper (used by several repos) | `lts-kit` — open an issue here first and ask the integration lead |
-| Documentation | Whichever repository holds the page you are fixing |
+| Documentation (guides, contracts, ADRs) | [`nusfsae/docs`](https://github.com/nusfsae/docs) ([nusfsae.github.io/docs/lts](https://nusfsae.github.io/docs/lts/)) — README/CONTRIBUTING stay in each code repo |
 
 Every department repository has the same process as below; the only
 difference is the test command (see *Running the tests*).
@@ -30,7 +30,7 @@ difference is the test command (see *Running the tests*).
 **One thing to know first:** each department repository has a *contract*
 with this one — the config fields it accepts and the telemetry field
 names the simulation logs (spelled out on the
-[Component Contracts](https://jyjh.github.io/lts/contracts/) page).
+[Component Contracts](https://nusfsae.github.io/docs/lts/repos-contracts/contracts/) page).
 Renaming any of them breaks CI in two repositories. If your change
 touches one of those names, talk to the integration lead before coding;
 that page's *Changing the contract* section describes the two-PR
@@ -52,7 +52,7 @@ procedure.
    ```
 
    (If folders under `src/+lts/` look empty, this command is the fix.
-   Details: [Repositories & Sync](https://jyjh.github.io/lts/repos/).)
+   Details: [Repositories & Sync](https://nusfsae.github.io/docs/lts/repos-contracts/repos/).)
 
 3. **Make a branch** — a labeled copy of the code where your change
    lives. GitHub Desktop: *Branch → New branch*, name it
@@ -102,7 +102,7 @@ everywhere at once — including each department repository's `main`. This
 is the only way anything reaches a `main` branch, which is why `main` is
 always a combination that passed the full test suite. You never need to
 do this yourself; see
-[Repositories & Sync](https://jyjh.github.io/lts/repos/) if you are
+[Repositories & Sync](https://nusfsae.github.io/docs/lts/repos-contracts/repos/) if you are
 curious how it works.
 
 ## Rules of thumb
@@ -143,4 +143,4 @@ curious how it works.
 Open an issue (any template, choose what fits) in the relevant repository,
 or contact the maintainer listed in that repository's README ownership
 table. How the repositories fit together and stay in sync:
-[Repositories & Sync](https://jyjh.github.io/lts/repos/).
+[Repositories & Sync](https://nusfsae.github.io/docs/lts/repos-contracts/repos/).

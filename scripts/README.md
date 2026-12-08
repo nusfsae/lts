@@ -5,7 +5,7 @@ Code-generation and analysis tooling for the FSAE lap-time simulator.
 ## Maintenance scripts
 
 Two shell scripts maintain the multi-repository layout itself — see the
-[Repositories & Sync](https://jyjh.github.io/lts/repos/) page for the model
+[Repositories & Sync](https://nusfsae.github.io/docs/lts/repos-contracts/repos/) page for the model
 they enforce:
 
 - **`release.sh`** — the release cascade. Fast-forwards every component

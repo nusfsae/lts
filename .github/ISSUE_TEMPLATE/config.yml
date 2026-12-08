@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: Documentation site
-    url: https://jyjh.github.io/lts/
-    about: Architecture, physics flow, correlation, and governed prediction guides.
+    url: https://nusfsae.github.io/docs/lts/
+    about: Architecture, physics flow, correlation, contracts, and governed prediction guides (source in nusfsae/docs).
   - name: Setup guide (first car model)
-    url: https://github.com/jyjh/lts/blob/main/setup.md
+    url: https://nusfsae.github.io/docs/lts/getting-started/setup/
     about: How to build the initial vehicle model.
   - name: Workflow guide (data to design decision)
-    url: https://github.com/jyjh/lts/blob/main/workflow.md
+    url: https://nusfsae.github.io/docs/lts/workflow-governance/example-workflow/
     about: How department data becomes a simulation-backed design decision.

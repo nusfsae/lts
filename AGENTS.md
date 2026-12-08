@@ -3,7 +3,7 @@
 This file is the operating contract for any AI agent (Claude Code, Codex,
 ZCode, etc.) working in this repository family. It condenses
 [CONTRIBUTING.md](CONTRIBUTING.md) and
-[Repositories & Sync](docs/repos/index.md) into rules an agent must follow
+[Repositories & Sync](https://nusfsae.github.io/docs/lts/repos-contracts/repos/) into rules an agent must follow
 without being asked. When this file and the canonical docs disagree, the
 canonical docs win — fix this file in the same PR.
 
@@ -27,7 +27,8 @@ canonical docs win — fix this file in the same PR.
 
 | You are changing | It belongs in | Path there (mounted here) |
 |---|---|---|
-| Simulation loop, driver, vehicles, tracks, correlation, governance, docs, CI | this repo | — |
+| Simulation loop, driver, vehicles, tracks, correlation, governance, CI | this repo | — |
+| Documentation (guides, architecture, contracts, ADRs) | [`nusfsae/docs`](https://github.com/nusfsae/docs) ([site](https://nusfsae.github.io/docs/lts/)) | — |
 | Aero / Suspension / Powertrain / Chassis component code | that department's repo (`lts-aero`, …) | `src/+lts/+components/+Aero`, … |
 | Shared helpers (`clamp`, constants, `.mat` loading) | `lts-kit` (integration-lead approval; open an issue first) | `src/+lts/+util` |
 | Third-party MoTeC tooling | nowhere — consumed as-is | `external/MotecLogGenerator` |
@@ -117,7 +118,7 @@ say so instead — the cascade is a human-owned operation.
   `scripts/check_submodule_policy.sh`, `.github/workflows/ci.yml`, or
   `CODEOWNERS` without integration-lead review — CODEOWNERS routes them.
 - Contract changes (cfg schemas, telemetry channel names) follow the two-PR
-  procedure in [Component Contracts](docs/contracts/index.md) — ask first.
+  procedure in [Component Contracts](https://nusfsae.github.io/docs/lts/repos-contracts/contracts/) — ask first.
 - SI units everywhere; comments explain *why*, not *what*.
 - Match the repo's commit style: `area: imperative summary`, e.g.
   `feat(correlation): ...`, `docs: ...`, `ci: ...`, `chore(release): ...`.
@@ -138,9 +139,9 @@ say so instead — the cascade is a human-owned operation.
 ## Canonical references
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) — the human walkthrough of the same loop
-- [Repositories & Sync](docs/repos/index.md) — pins, bumps, cascade, CI guard
-- [Repository Split Plan](docs/repo-split/index.md) — why the family looks
+- [Repositories & Sync](https://nusfsae.github.io/docs/lts/repos-contracts/repos/) — pins, bumps, cascade, CI guard
+- [Repository Split Plan](https://nusfsae.github.io/docs/lts/workflow-governance/decision-log/) — why the family looks
   like this; the decision log
-- [Component Contracts](docs/contracts/index.md) — cfg/telemetry interfaces
-- [workflow.md](workflow.md) / [setup.md](setup.md) — the engineering
+- [Component Contracts](https://nusfsae.github.io/docs/lts/repos-contracts/contracts/) — cfg/telemetry interfaces
+- [Example workflow](https://nusfsae.github.io/docs/lts/workflow-governance/example-workflow/) / [Setup guide](https://nusfsae.github.io/docs/lts/getting-started/setup/) — the engineering
   method (calibrate once, predict the change, never recalibrate the variant)
