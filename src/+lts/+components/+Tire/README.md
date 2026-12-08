@@ -49,13 +49,13 @@ normal untracking change. When you are ready to do it:
 2. `python -m pip install git-filter-repo`
 3. Work in a **fresh clone** (filter-repo refuses dirty checkouts):
    ```bash
-   git clone https://github.com/jyjh/lts.git lts-purge && cd lts-purge
+   git clone https://github.com/nusfsae/lts.git lts-purge && cd lts-purge
    git filter-repo --invert-paths --path-glob '*.tir'
    ```
 4. filter-repo removes the `origin` remote as a safety measure; re-add it,
    then force-push **all** branches and tags:
    ```bash
-   git remote add origin https://github.com/jyjh/lts.git
+   git remote add origin https://github.com/nusfsae/lts.git
    git push origin --force --all
    git push origin --force --tags
    ```

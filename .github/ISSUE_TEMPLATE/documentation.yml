@@ -6,7 +6,7 @@ body:
     id: location
     attributes:
       label: Which file or page?
-      description: e.g. README.md, setup.md, or the docs-site page URL
+      description: e.g. README.md, CONTRIBUTING.md, or a page URL on nusfsae.github.io/docs/lts/ (site pages live in nusfsae/docs)
     validations:
       required: true
   - type: textarea

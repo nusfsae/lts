@@ -1,0 +1,98 @@
+# Redirect old GitHub Pages URLs (https://nusfsae.github.io/lts/*) to the
+# unified organization docs site (https://nusfsae.github.io/docs/lts/*).
+# Source documentation now lives in https://github.com/nusfsae/docs.
+name: Deploy Pages redirect stub
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate static redirect site
+        run: |
+          python3 - <<'PY'
+          import html, pathlib
+
+          BASE = "https://nusfsae.github.io/docs/lts"
+          ROUTES = {
+              "":                    f"{BASE}/",
+              "about":               f"{BASE}/",
+              "tracks":              f"{BASE}/getting-started/tracks/",
+              "simulation-loop":     f"{BASE}/main-simulation/simulation-loop/",
+              "physics-flow":        f"{BASE}/main-simulation/physics-flow/",
+              "data-ingestion":      f"{BASE}/main-simulation/data-ingestion/",
+              "class-diagram":       f"{BASE}/main-simulation/class-diagram/",
+              "workflow":            f"{BASE}/workflow-governance/department-workflow/",
+              "governed-prediction": f"{BASE}/workflow-governance/governed-prediction/",
+              "repo-split":          f"{BASE}/workflow-governance/decision-log/",
+              "repos":               f"{BASE}/repos-contracts/repos/",
+              "contracts":           f"{BASE}/repos-contracts/contracts/",
+              "correlation":         f"{BASE}/correlation/replay/",
+          }
+
+          def page(target, hash_overrides=None):
+              esc = html.escape(target, quote=True)
+              extra_js = ""
+              if hash_overrides:
+                  checks = " ".join(
+                      f"if (h === {k!r}) dest = {v!r};" for k, v in hash_overrides.items()
+                  )
+                  extra_js = f"var h = window.location.hash; {checks} else {{ dest += h; }}"
+              else:
+                  extra_js = "dest += window.location.hash;"
+              return (
+                  "<!DOCTYPE html>\n"
+                  "<html lang=\"en\">\n"
+                  "<head>\n"
+                  "  <meta charset=\"utf-8\">\n"
+                  "  <title>Moved to NUS FSAE Documentation</title>\n"
+                  f"  <link rel=\"canonical\" href=\"{esc}\">\n"
+                  f"  <meta http-equiv=\"refresh\" content=\"0; url={esc}\">\n"
+                  f"  <script>var dest = {target!r}; {extra_js} window.location.replace(dest);</script>\n"
+                  "</head>\n"
+                  "<body>\n"
+                  f"  <p>LTS documentation has moved to <a href=\"{esc}\">{esc}</a>.</p>\n"
+                  "</body>\n"
+                  "</html>\n"
+              )
+
+          out = pathlib.Path("_redirect_site")
+          out.mkdir(parents=True, exist_ok=True)
+          (out / ".nojekyll").write_text("", encoding="utf-8")
+
+          for slug, target in ROUTES.items():
+              dest_dir = out / slug if slug else out
+              dest_dir.mkdir(parents=True, exist_ok=True)
+              overrides = {"#requirements": f"{BASE}/main-simulation/overview/#requirements"} if slug == "" else None
+              (dest_dir / "index.html").write_text(page(target, overrides), encoding="utf-8")
+
+          (out / "404.html").write_text(page(f"{BASE}/"), encoding="utf-8")
+          PY
+      - name: Upload redirect artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _redirect_site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

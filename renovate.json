@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
-  "description": "Submodule pin bumps for the lts component repositories (see docs/repos: maintainer checklist).",
+  "description": "Submodule pin bumps for the lts component repositories (see https://nusfsae.github.io/docs/lts/repos-contracts/repos/: maintainer checklist).",
   "git-submodules": {
     "enabled": true
   },

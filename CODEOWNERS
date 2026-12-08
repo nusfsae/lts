@@ -13,15 +13,15 @@
 /CODEOWNERS                     @jyjh
 
 # The shared kernel changes only with integration-lead approval
-# (see docs/repos: "When the shared kit changes").
+# (see https://nusfsae.github.io/docs/lts/repos-contracts/repos/: "When the shared kit changes").
 /src/+lts/+util                 @jyjh
 
-# Contract enforcement (docs/contracts) is integration-owned; contract
-# changes follow the two-PR process described there.
+# Contract enforcement is integration-owned; contract changes follow the
+# two-PR process documented at https://nusfsae.github.io/docs/lts/repos-contracts/contracts/
+# (docs live in nusfsae/docs).
 /src/+lts/+vehicle/VehicleManager.m @jyjh
 /src/+lts/+telemetry/           @jyjh
 /tests/TelemetryChannelConformanceTest.m @jyjh
-/docs/contracts/                @jyjh
 
 # Department ownership: each component's *content* lives in its own
 # repository; this checkout only records the pinned commit, which the
